@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Q., IT and security professional</title>
+<meta name="description" content="Samuel Q. (donotsko), IT and security professional. Security+ and Network+ certified, clearance eligible. Develops security tools for TLS, network and wireless scanning.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Samuel Q., IT and security professional">
+<meta property="og:description" content="Security+ and Network+ certified, clearance eligible. I develop security tools for TLS, network and wireless scanning.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M6 8l8 8-8 8' fill='none' stroke='%23eceeef' stroke-width='4'/%3E%3Cpath d='M17 22h10v4H17z' fill='%2300ff41'/%3E%3C/svg%3E">
+<style>
+/* Geist Pixel has one weight, so the same file also serves as bold. */
+@font-face{font-family:SiteMono;src:url(assets/fonts/geist-pixel.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SiteMono;src:url(assets/fonts/geist-pixel.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ink:#000;--paper:#eceeef;--dim:#8f9498;--faint:#44484b;--rule:#22252a;--accent:#00ff41;--edge:clamp(20px,4vw,60px)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--ink);color:var(--paper);font:16px/1.6 SiteMono,ui-monospace,Consolas,monospace;font-variant-ligatures:none;overflow-x:clip}
+::selection{background:var(--accent);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.05em}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;padding:8px 14px;background:var(--paper);color:var(--ink)}
+
+header{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 20px;min-height:76px;padding-inline:var(--edge);background:var(--ink)}
+header a{display:inline-flex;align-items:center;min-height:44px}
+.brand{width:calc(3ch + .85em);font-weight:700}
+.brand::after{content:"";flex:none;width:.6em;height:1.15em;margin-left:.25em;background:var(--accent);animation:blink 1.1s steps(1) 1.3s infinite}
+.brand span{animation:type .01s calc(.7s + var(--n)*.23s) steps(1) backwards}
+@keyframes type{from{font-size:0}}
+@keyframes blink{50%{opacity:0}}
+nav{display:flex;gap:clamp(16px,3vw,36px);color:var(--dim)}
+nav a:hover{color:var(--paper)}
+
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px var(--edge);min-height:min(calc(100svh - 76px),824px);padding:12px var(--edge) 48px}
+h1{font-size:clamp(34px,4.4vw,64px);font-weight:400;line-height:1.05;letter-spacing:-.05em}
+.hero p{text-wrap:pretty;margin-top:22px;max-width:40ch;color:var(--dim);font-size:clamp(17px,1.4vw,20px)}
+.hero p+p{margin-top:14px}
+#globe{position:relative;justify-self:end;width:min(100%,calc(100svh - 150px),700px);aspect-ratio:1;touch-action:pan-y;cursor:grab}
+#globe:active{cursor:grabbing}
+#globe canvas{position:absolute;inset:-25%;width:150%;height:150%;pointer-events:none}
+.hero>:first-child{position:relative;z-index:1}
+.down{position:absolute;top:min(100svh - 134px,100% - 46px);left:50%;z-index:4;display:grid;place-items:center;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--ink);animation:appear .6s 2s backwards}
+.down svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.6s ease-in-out infinite}
+@keyframes appear{from{opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+
+section{padding:clamp(72px,8vw,120px) var(--edge) 0}
+h2{padding-bottom:18px;color:var(--dim);font-size:16px;font-weight:400;letter-spacing:0}
+.rows{border-top:1px solid var(--faint)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 124px;align-items:center;gap:6px var(--edge);padding-block:24px;border-bottom:1px solid var(--rule)}
+h3{font-size:clamp(32px,4.4vw,66px);line-height:1.1;font-kerning:none;transition:color .2s}
+h3 a{display:inline-block}
+h3 a:hover,h3 a.on{color:var(--accent)}
+/* Project names while hovered. The script splits them into characters, numbered with --n. */
+.word{white-space:nowrap}
+.char{display:inline-block;position:relative;pointer-events:none}
+/* Vault 443: characters roll like a combination lock and click into place. */
+.dial .char{color:transparent;clip-path:inset(0 -.06em)}
+.dial .char::after{content:attr(data-reel);position:absolute;left:0;top:0;white-space:pre;color:var(--accent);translate:0 calc(1.1em - 100%);animation:roll calc(.35s + var(--n)*.085s) cubic-bezier(.2,.7,.3,1)}
+@keyframes roll{0%{translate:0 0;color:var(--paper)}99%{color:var(--paper)}}
+/* Sauron: a block scans through the name. */
+.eye .char{animation:scan 1.1s calc(var(--n)*.1s) steps(1) infinite}
+@keyframes scan{0%{background:var(--accent);color:var(--ink)}11%{background:none;color:inherit}}
+/* Sparta: a radio wave travels along the name. */
+.helmet .char{animation:signal 1.2s calc(var(--n)*.08s) ease-in-out infinite}
+@keyframes signal{0%,55%,100%{translate:0 0}18%{translate:0 -.17em;color:var(--paper)}36%{translate:0 .07em}}
+/* Nimbus Core: characters rain down, then flash with the lightning. */
+.cloud .char{animation:fall .36s calc(var(--n)*.04s) cubic-bezier(.3,0,.5,1.5) backwards,flash 1.6s .5s steps(1) infinite}
+@keyframes fall{0%{translate:0 -.75em;opacity:0}}
+@keyframes flash{0%,9%{color:#fff}5%,20%{color:inherit}}
+.rows p{color:var(--dim);text-wrap:pretty}
+.rows canvas{display:block;width:100%;aspect-ratio:1}
+.rows b{display:block;color:var(--paper);font-weight:400}
+@media(hover:hover){.rows:has(:is(a,button):hover) li:not(:has(:is(a,button):hover)) h3{color:var(--faint)}}
+
+.logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 24px;padding-top:30px;border-top:1px solid var(--faint)}
+.logos li{display:flex;align-items:center;gap:14px;line-height:1.3}
+.logos svg{flex:none;width:24px;height:24px;fill:var(--dim);overflow:visible;transition:fill .2s,stroke .2s}
+
+.logos svg.line{fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Skill icons: the part that moves names its motion in --a, played while its skill is hovered. */
+.logos svg *{transform-origin:12px 12px}
+@media(hover:hover){.logos:not(.reach) li:hover svg{fill:var(--accent)}.logos:not(.reach) li:hover svg.line{fill:none;stroke:var(--accent)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.logos li:hover [style*="--a"]{animation:var(--a)}}
+@keyframes spin{to{rotate:1turn}}
+@keyframes third{70%,100%{rotate:120deg}}
+@keyframes half{70%,100%{rotate:180deg}}
+@keyframes quarter{50%{scale:.75}100%{rotate:90deg}}
+@keyframes flip{70%,100%{rotate:y 1turn}}
+@keyframes turn{40%,60%{rotate:40deg}}
+@keyframes waddle{25%{rotate:-10deg}75%{rotate:10deg}}
+@keyframes slosh{25%{rotate:-14deg}75%{rotate:14deg}}
+@keyframes pan{30%{rotate:-14deg}70%{rotate:12deg}}
+@keyframes ring{10%{rotate:-16deg}20%{rotate:14deg}30%{rotate:-10deg}40%{rotate:7deg}50%,100%{rotate:0deg}}
+@keyframes left{50%{translate:-3px 0}}
+@keyframes right{50%{translate:3px 0}}
+@keyframes up{50%{translate:0 -3px}}
+@keyframes down{50%{translate:0 2px}}
+@keyframes drift{25%{translate:4px 0}75%{translate:-4px 0}}
+@keyframes slide{50%{translate:-7px 0}}
+@keyframes sweep{25%{translate:0 -6px}75%{translate:0 6px}}
+@keyframes platter{25%{translate:0 -4px}75%{translate:0 4px}}
+@keyframes search{25%{translate:-3px 1px}50%{translate:0 -3px}75%{translate:3px 1px}}
+@keyframes scribble{20%{translate:2px -1px}40%{translate:-1px 1px}60%{translate:3px 0}80%{translate:0 1px}}
+@keyframes swim{25%{translate:3px -1px;rotate:7deg}75%{translate:-3px 1px;rotate:-7deg}}
+@keyframes float{25%{translate:0 -2px;rotate:-5deg}75%{translate:0 2px;rotate:5deg}}
+@keyframes bounce{20%{translate:0 -6px}40%{translate:0 0}50%{translate:0 -2px}60%,100%{translate:0 0}}
+@keyframes plug{35%{translate:0 5px}55%{translate:0 -2px}65%,100%{translate:0 0}}
+@keyframes jolt{0%{translate:-3px 1px}12%{translate:3px -1px}24%{translate:-2px 0;opacity:.4}36%,100%{translate:0 0;opacity:1}}
+@keyframes beat{12%{scale:1.22}24%{scale:1}34%{scale:1.12}46%,100%{scale:1}}
+@keyframes add{50%,100%{rotate:90deg}25%{scale:1.3}50%{scale:1}}
+@keyframes unlock{35%,60%{translate:0 -3px}}
+@keyframes flap{35%,65%{scale:1 -.55}}
+@keyframes squeeze{50%{scale:.05 1}}
+@keyframes boot{0%{scale:0 .05}20%,30%{scale:1 .05}50%,100%{scale:1 1}}
+@keyframes copy{0%,10%{translate:-5px -5px}50%,100%{translate:0 0}}
+@keyframes join{0%{translate:4px 0;opacity:0}40%,100%{translate:0 0;opacity:1}}
+@keyframes rise{0%,45%{translate:-1px 4px;opacity:0}70%,100%{translate:0 0;opacity:1}}
+@keyframes led{50%{opacity:.12}}
+@keyframes ping{0%{opacity:.1}35%{opacity:1}100%{opacity:.1}}
+@keyframes draw{0%{stroke-dasharray:1;stroke-dashoffset:1}55%,100%{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes flow{0%{stroke-dasharray:3 3;stroke-dashoffset:12}100%{stroke-dasharray:3 3;stroke-dashoffset:0}}
+.groups{border-top:1px solid var(--faint)}
+.groups>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);gap:18px 24px;padding-block:32px;border-bottom:1px solid var(--rule)}
+.groups>div:last-child{border-bottom:0;padding-bottom:0}
+h4{color:var(--dim);font-size:16px;font-weight:400}
+.groups .logos{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:0;border-top:0}
+
+.logos a{color:var(--accent)}
+.logos a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.links{display:flex;justify-content:flex-end;margin-right:-12px}
+.links a{justify-content:center;width:44px}
+.links svg{width:20px;height:20px;fill:var(--dim);transition:fill .2s,stroke .2s}
+.links svg.line{fill:none;stroke:var(--dim);stroke-width:2;stroke-linejoin:round}
+.links a:hover svg{fill:var(--accent)}
+.links a:hover svg.line{fill:none;stroke:var(--accent)}
+.reach{grid-template-columns:repeat(4,minmax(0,1fr))}
+.logos.reach a{display:flex;align-items:center;gap:14px;color:var(--paper)}
+.logos.reach a:hover{color:var(--accent);text-decoration:none}
+.reach small{display:block;color:var(--dim);font-size:15px;overflow-wrap:anywhere}
+.saint{position:relative;font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.saint::before,.saint::after,.hack p::before,.hack p::after{content:attr(data-text);position:absolute;inset:0;padding:inherit;opacity:0;pointer-events:none}
+.saint.on{animation:shake .2s steps(1) infinite}
+.saint.on::before,.hack p::before{opacity:1;color:var(--accent);transform:translate(-5px,1px);animation:slice .5s steps(1) infinite}
+.saint.on::after,.hack p::after{opacity:1;color:#fff;transform:translate(6px,-1px);animation:slice .37s steps(1) infinite reverse}
+.hack{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:none;color:var(--paper);overflow:hidden;cursor:pointer;transition:opacity .3s}
+.hack::backdrop{background:none}
+.hack.out{opacity:0}
+.hack canvas{position:absolute;inset:0;width:100%;height:100%}
+.hack p{text-wrap:balance;position:absolute;left:50%;top:50%;width:max-content;max-width:calc(100vw - 32px);padding:26px 32px;translate:-50% -50%;background:var(--ink);border:1px solid var(--accent);font-size:clamp(20px,3.1vw,46px);font-weight:700;line-height:1.3;letter-spacing:-.04em;text-align:center;animation:shake .9s steps(1) infinite,appear .1s .9s backwards}
+.hack small{position:absolute;left:50%;bottom:22px;translate:-50% 0;padding:4px 12px;background:var(--ink);color:var(--dim);font-size:14px;white-space:nowrap;animation:appear .4s 2.2s backwards}
+.owned :is(header,main){animation:owned .9s steps(1)}
+@keyframes shake{0%,60%{transform:none}20%{transform:translate(3px,-1px) skewX(-7deg)}40%{transform:translate(-3px,1px) skewX(5deg)}}
+@keyframes slice{0%{clip-path:inset(8% 0 70% 0)}20%{clip-path:inset(62% 0 14% 0)}40%{clip-path:inset(34% 0 46% 0)}60%{clip-path:inset(80% 0 4% 0)}80%{clip-path:inset(18% 0 62% 0)}}
+@keyframes owned{0%,100%{transform:none}12%{transform:translateX(-18px) skewX(3deg)}28%{transform:translate(14px,6px)}42%{transform:skewX(-5deg) scale(1.02)}58%{transform:translate(-10px,-8px) skewY(1deg)}74%{transform:translateX(24px) skewX(6deg)}88%{transform:scale(.98)}}
+main{overflow-x:clip;padding-bottom:clamp(80px,9vw,136px)}
+
+@media(max-width:1040px){
+  .groups .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  header{grid-template-columns:auto 1fr;padding-top:8px}
+  .brand{grid-column:1/-1;grid-row:1;justify-self:center}
+  html{scroll-padding-top:84px}
+  .down{top:min(100svh - 154px,100% - 46px)}
+}
+@media(max-width:700px){nav a span{display:none}}
+@media(max-width:600px){
+  nav{grid-column:1/-1;justify-content:space-between;gap:8px;font-size:15px}
+  header .links{display:none}
+}
+@media(max-width:880px){
+  .hero{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0;padding-top:28px}
+  #globe{justify-self:center;width:min(100%,460px);margin-top:20px}
+  .rows li{grid-template-columns:minmax(0,1fr) clamp(84px,17vw,124px);gap:10px 20px;padding-block:24px}
+  .rows canvas{grid-column:2;grid-row:1/3}
+  .rows h3{align-self:end}.rows p{align-self:start}
+  .logos,.groups .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .groups>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){.rows canvas{grid-row:1}.rows h3{align-self:center;font-size:30px}.rows p{grid-column:1/-1}body{font-size:15px}.logos{gap:26px 14px}.logos li{gap:10px;font-size:13px}.logos.reach a{gap:10px}.reach small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}h3{transition:none}.brand span,.brand::after,.down,.down svg,.saint,.saint::before,.saint::after,.hack p,.hack p::before,.hack p::after,.hack small,.owned :is(header,main){animation:none}.saint::before,.saint::after,.hack p::before,.hack p::after{display:none}.hack{background:var(--ink)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the projects</a>
+<header>
+  <nav aria-label="Sections"><a href="#work">work</a><a href="#skills">skills</a><a href="#certifications">cert<span>ification</span>s</a><a href="#contact">contact</a></nav>
+  <a class="brand" href="./"><span style="--n:0">s</span><span style="--n:1">k</span><span style="--n:2">o</span></a>
+  <ul class="links" aria-label="Contact">
+    <li><a href="mailto:00sko@proton.me" aria-label="Email" title="Email"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.500h20v15H2zM2.500 6l9.500 7 9.500-7"/></svg></a></li>
+    <li><a href="https://github.com/DoNotSko" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/samqu29" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+    <li><a href="https://www.instagram.com/donotsko" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a></li>
+  </ul>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>Samuel Q.</h1>
+    <p>IT and security professional. Security+ and Network+ certified, clearance eligible.</p>
+    <p>I develop security tools for TLS analysis, network discovery and wireless scanning, along with custom AI agents that handle monitoring and alerts.</p>
+    <p>I bring companies hands-on experience across user support, network cabling and server administration, keeping users working and data protected.</p>
+  </div>
+  <div id="globe" role="img" aria-label="A turning globe drawn in text characters, with Philadelphia marked in gold"><canvas></canvas></div>
+  <a class="down" href="#work" aria-label="Scroll down to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+</div>
+
+<section id="work">
+  <h2>Work</h2>
+  <ul class="rows">
+    <li><h3><a href="https://github.com/DoNotSko/vault443">Vault 443</a></h3><p><b>TLS scanner, Python</b>Reports a website's TLS version, certificate issuer and expiry date.</p><canvas data-figure="dial" aria-hidden="true"></canvas></li>
+    <li><h3><a href="https://github.com/DoNotSko/sauron">Sauron</a></h3><p><b>Network monitor, Python</b>Tracks blocked connections in real time and scans the local network for devices and open ports.</p><canvas data-figure="eye" aria-hidden="true"></canvas></li>
+    <li><h3><a href="https://github.com/DoNotSko/sparta">Sparta</a></h3><p><b>Wireless scanner, ESP32</b>Brings ESP32 Marauder to a touchscreen board it didn't support, with a live dashboard for scan results.</p><canvas data-figure="helmet" aria-hidden="true"></canvas></li>
+    <li><h3><button class="saint" type="button" data-text="Saint" aria-label="Saint">Saint</button></h3><p><b>AI agent</b>Detects and blocks intrusions (IDPS), analyzes traffic, ranks alerts by priority, and waits for approval to respond.</p><canvas data-figure="wings" aria-hidden="true"></canvas></li>
+    <li><h3><a href="https://github.com/DoNotSko/Nimbus">Nimbus Core</a></h3><p><b>API and hosting, Java</b>Backend and hosting for small startups, built and run by a team of two.</p><canvas data-figure="cloud" aria-hidden="true"></canvas></li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2>Skills and tools</h2>
+  <div class="groups">
+    <div><h4>Security</h4><ul class="logos">
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path style="--a:spin 1.6s linear infinite" d="M12 12l6.400-6.400"/></svg>Nmap</li>
+      <li><svg style="--a:swim 1.6s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.95 0c-1.62 0-2.95 1.32-2.95 2.95v18.1c0 1.63 1.32 2.95 2.95 2.95h18.1c1.62 0 2.95-1.32 2.95-2.95v-18.1c-.00024-1.63-1.32-2.95-2.95-2.95zm0 1.09h18.1c1.04 0 1.85.818 1.85 1.86v14h-5.27c-.335-.796-2.57-6.47.283-10.9a.516.517 0 0 0-.443-.794c-5.24.0827-8.2 3.19-9.74 6.21-1.35 2.64-1.63 4.91-1.69 5.53h-4.95v-14c0-1.04.817-1.86 1.85-1.86zm13.6 5.24c-2.62 5.24.248 11.4.248 11.4a.516.517 0 0 0 .469.301h5.62v3.05c0 1.04-.817 1.86-1.85 1.86h-18.1c-1.04 0-1.85-.818-1.85-1.86v-3.05h5.39a.516.517 0 0 0 .514-.477s.226-2.8 1.66-5.62c1.34-2.62 3.67-5.17 7.91-5.57z"/></svg>Wireshark</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5z"/><path style="--a:unlock 1.4s ease-in-out infinite" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>TLS/SSL analysis</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:search 2s ease-in-out infinite"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M16 16l5.500 5.500M10.500 7v4M10.500 13.600v.4"/></g></svg>Vulnerability scanning</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" style="--a:draw 1.8s ease-in-out infinite" d="M12 2.500l8 3v6.500c0 5-3.400 8-8 9.500-4.600-1.500-8-4.500-8-9.500V5.500z"/></svg>Risk mitigation</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500h14v19H5z"/><path pathLength="1" style="--a:draw 1.8s infinite backwards" d="M9 7.500h6"/><path pathLength="1" style="--a:draw 1.8s 0.18s infinite backwards" d="M9 12h6"/><path pathLength="1" style="--a:draw 1.8s 0.36s infinite backwards" d="M9 16.500h3"/></svg>Firewall log analysis</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path style="--a:sweep 1.6s ease-in-out infinite" d="M3 12h18"/></svg>Port scanning</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19"/><path style="--a:squeeze 1.8s ease-in-out infinite" d="M12 2.500c5 5.500 5 13.500 0 19M12 2.500c-5 5.500-5 13.500 0 19"/></svg>IP enrichment</li>
+    </ul></div>
+    <div><h4>Networking</h4><ul class="logos">
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path style="--a:right 1.2s ease-in-out infinite" d="M3 8h17l-4-4"/><path style="--a:left 1.2s .3s ease-in-out infinite" d="M21 16H4l4 4"/></svg>TCP/IP</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9z"/><path pathLength="1" style="--a:draw 1.8s infinite backwards" d="M12 8v4M6 16v-4h12v4"/><path pathLength="1" style="--a:draw 1.8s 0.25s infinite backwards" d="M3 16h6v5H3z"/><path pathLength="1" style="--a:draw 1.8s 0.5s infinite backwards" d="M15 16h6v5h-6z"/></svg>Subnetting</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path style="--a:up 1.4s ease-in-out infinite" d="M12 2.500l9 4.500-9 4.500L3 7z"/><path d="M3 12l9 4.500 9-4.500"/><path style="--a:down 1.4s ease-in-out infinite" d="M3 17l9 4.500 9-4.500"/></svg>VLANs (802.1Q)</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3z"/><path style="--a:led 0.9s steps(1) infinite" d="M7 7h.1"/><path style="--a:led 0.9s 0.3s steps(1) infinite" d="M7 17h.1"/><path pathLength="1" style="--a:draw 1.8s infinite backwards" d="M11 7h6"/><path pathLength="1" style="--a:draw 1.8s 0.4s infinite backwards" d="M11 17h6"/></svg>DHCP</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path style="--a:waddle .7s ease-in-out infinite;transform-origin:12px 13px" d="M3 4h18l-7 9v7.500l-4-2V13z"/></svg>DNS filtering</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path style="--a:flow .8s linear infinite" d="M7 9c2-4 8-4 10 0"/><path style="--a:flow .8s linear infinite" d="M17 15c-2 4-8 4-10 0"/></svg>Site-to-site VPNs</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20v10H2z"/><path style="--a:led 0.68s steps(1) infinite" d="M6 11v2.500"/><path style="--a:led 0.68s 0.17s steps(1) infinite" d="M10 11v2.500"/><path style="--a:led 0.68s 0.34s steps(1) infinite" d="M14 11v2.500"/><path style="--a:led 0.68s 0.51s steps(1) infinite" d="M18 11v2.500"/></svg>Managed switches</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path style="--a:ping 1.2s infinite backwards" d="M7.500 7.500a6.500 6.500 0 0 0 0 9M16.500 7.500a6.500 6.500 0 0 1 0 9"/><path style="--a:ping 1.2s .25s infinite backwards" d="M4.500 4.500a10.500 10.500 0 0 0 0 15M19.500 4.500a10.500 10.500 0 0 1 0 15"/></svg>ARP host discovery</li>
+    </ul></div>
+    <div><h4>Operating systems</h4><ul class="logos">
+      <li><svg style="--a:waddle .8s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg>Linux</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path style="--a:boot 1.8s infinite;transform-origin:12px 10px" d="M2.500 4h19v12h-19z"/><path d="M12 16v4.500M7.500 20.500h9"/></svg>Windows 10/11</li>
+      <li><svg style="--a:bounce 1s infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS</li>
+      <li><svg style="--a:spin 1.4s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.893 20.79l-2.289-1.332 1.547-.895a2.402 2.402 0 0 0 1.2-2.08V7.098l-.003-.059a2.402 2.402 0 0 0-1.198-2.027l-3.899-2.255-4.21-2.436a2.473 2.473 0 0 0-.237-.118L12.77.187l-.093-.036-.052-.019c-.028-.01-.057-.018-.085-.027l-.062-.019-.079-.02-.072-.017-.073-.013-.079-.013-.068-.008-.087-.008-.063-.004A10.324 10.324 0 0 0 11.9 0h-.03l-.082.001-.076.002-.093.007-.064.006c-.037.004-.073.01-.11.016-.014.004-.029.006-.044.009a3.266 3.266 0 0 0-.154.034 2.39 2.39 0 0 0-.602.245L5.536 3.277l-3 1.736a2.407 2.407 0 0 0-1.201 2.083v9.385a2.405 2.405 0 0 0 1.2 2.08l8.108 4.693a2.395 2.395 0 0 0 2.4.002l1.804-1.044 2.302 1.339c1.03.599 2.687.599 3.716 0l1.03-.6c1.027-.597 1.027-1.562-.002-2.161zm-10.71-2.695l-4.46-2.583a1.324 1.324 0 0 1-.66-1.143V9.206c0-.236.063-.464.177-.662l.002.001c.116-.2.282-.368.482-.485l4.459-2.58c.092-.053.189-.093.289-.122l.034-.01c.035-.01.07-.015.105-.022.023-.004.045-.01.068-.013.031-.004.062-.004.093-.006.028 0 .055-.004.083-.004.036 0 .073.004.11.007.02.002.038.002.058.005.037.005.074.014.11.022.018.004.037.007.055.012.04.011.077.025.115.04l.045.015c.052.022.104.047.154.076l4.46 2.58c.198.116.364.283.48.483l.002.003-.003.002c.116.201.177.43.177.661v5.161c0 .15-.028.295-.076.433a1.32 1.32 0 0 1-.583.71l-4.46 2.582a1.312 1.312 0 0 1-1.316 0z"/></svg>Qubes OS</li>
+      <li><svg style="--a:flip 1.4s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.928 1.825c-1.09.553-1.09.64-.07 1.78 5.655 6.295 7.004 7.782 7.107 7.782.139.017 7.971-8.542 8.058-8.801.034-.07-.208-.312-.519-.536-.415-.312-.864-.433-1.712-.467-1.59-.104-2.144.242-4.115 2.455-.899 1.003-1.66 1.833-1.66 1.833-.017 0-.76-.813-1.642-1.798S8.473 2.1 8.127 1.91c-.796-.45-2.421-.484-3.2-.086zM1.297 4.367C.45 4.695 0 5.007 0 5.248c0 .121 1.331 1.678 2.94 3.459 1.625 1.78 2.939 3.268 2.939 3.302 0 .035-1.331 1.522-2.94 3.303C1.314 17.11.017 18.683.035 18.822c.086.467 1.504 1.055 2.541 1.055 1.678-.018 2.058-.312 5.603-4.202 1.78-1.954 3.233-3.614 3.233-3.666 0-.069-1.435-1.694-3.199-3.63-2.3-2.508-3.423-3.632-3.96-3.874-.812-.398-2.126-.467-2.956-.138zm18.467.12c-.502.26-1.764 1.505-3.943 3.891-1.763 1.937-3.199 3.562-3.199 3.631 0 .07 1.453 1.712 3.234 3.666 3.544 3.89 3.925 4.184 5.602 4.202 1.038 0 2.455-.588 2.542-1.055.017-.156-1.28-1.712-2.905-3.493-1.608-1.78-2.94-3.285-2.94-3.32 0-.034 1.332-1.539 2.94-3.32C22.72 6.91 24.017 5.352 24 5.214c-.087-.45-1.366-.968-2.473-1.038-.795-.034-1.21.035-1.763.312zM7.954 16.973c-2.144 2.369-3.908 4.374-3.943 4.46-.034.07.208.312.52.537.414.311.864.432 1.711.467 1.574.103 2.161-.26 4.15-2.508.864-.968 1.608-1.78 1.625-1.78s.761.812 1.643 1.798c2.023 2.248 2.559 2.576 4.132 2.49.848-.035 1.297-.156 1.712-.467.311-.225.553-.467.519-.536-.087-.26-7.92-8.819-8.058-8.801-.069 0-1.867 1.954-4.011 4.34z"/></svg>Proxmox</li>
+      <li><svg style="--a:jolt .7s steps(1) infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.778 5.943s-1.97-.13-5.327.92c-3.42 1.07-5.36 2.587-5.36 2.587s5.098-2.847 10.852-3.008zm7.351 3.095l.257-.017s-1.468-1.78-4.278-2.648c1.58.642 2.954 1.493 4.021 2.665zm.42.74c.039-.068.166.217.263.337.004.024.01.039-.045.027-.005-.025-.013-.032-.013-.032s-.135-.08-.177-.137c-.041-.057-.049-.157-.028-.195zm3.448 8.479s.312-3.578-5.31-4.403a18.277 18.277 0 0 0-2.524-.187c-4.506.06-4.67-5.197-1.275-5.462 1.407-.116 3.087.643 4.73 1.408-.007.204.002.385.136.552.134.168.648.35.813.445.164.094.691.43 1.014.85.07-.131.654-.512.654-.512s-.14.003-.465-.119c-.326-.122-.713-.49-.722-.511-.01-.022-.015-.055.06-.07.059-.049-.072-.207-.13-.265-.058-.058-.445-.716-.454-.73-.009-.016-.012-.031-.04-.05-.085-.027-.46.04-.46.04s-.575-.283-.774-.893c.003.107-.099.224 0 .469-.3-.127-.558-.344-.762-.88-.12.305 0 .499 0 .499s-.707-.198-.82-.85c-.124.293 0 .469 0 .469s-1.153-.602-3.069-.61c-1.283-.118-1.55-2.374-1.43-2.754 0 0-1.85-.975-5.493-1.406-3.642-.43-6.628-.065-6.628-.065s6.45-.31 11.617 1.783c.176.785.704 2.094.989 2.723-.815.563-1.733 1.092-1.876 2.97-.143 1.878 1.472 3.53 3.474 3.58 1.9.102 3.214.116 4.806.942 1.52.84 2.766 3.4 2.89 5.703.132-1.709-.509-5.383-3.5-6.498 4.181.732 4.549 3.832 4.549 3.832zM12.68 5.663l-.15-.485s-2.484-.441-5.822-.204C3.37 5.211 0 6.38 0 6.38s6.896-1.735 12.68-.717Z"/></svg>Kali Linux</li>
+    </ul></div>
+    <div><h4>Applications</h4><ul class="logos">
+      <li><svg style="--a:float 1.8s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg>Docker</li>
+      <li><svg style="--a:spin 2.4s linear infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg>Kubernetes</li>
+      <li><svg style="--a:quarter 1.1s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-9 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm0-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm6-6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 24a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm18 .5a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm9-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-3 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 5.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Tailscale</li>
+      <li><svg style="--a:flip 1.4s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.008 0A822.933 822.933 0 0 0 1.59 6.043V18c3.578 2.087 7.238 4.274 10.418 6 3.928-2.267 6.71-3.868 10.402-6v-3.043l-1.045.6v1.8l-1.545.9-1.56-.9v-1.8l1.56-.885v-.002l.268.156a8.15 8.15 0 0 0 .404-1.754v-.002a8.72 8.72 0 0 0 .072-1.072 9.885 9.885 0 0 0-.072-1.127 8.873 8.873 0 0 0-.515-1.97v-.003a8.137 8.137 0 0 0-1.301-2.242 7.113 7.113 0 0 0-.615-.699 10.271 10.271 0 0 0-.846-.728 7.91 7.91 0 0 0-1.902-1.116 4.776 4.776 0 0 0-.586-.213v-.957c.41.118.812.265 1.2.442a9.2 9.2 0 0 1 1.618.943 9.4 9.4 0 0 1 1.158.986c.273.277.53.568.774.872.532.686.97 1.44 1.302 2.244h-.002a9.45 9.45 0 0 1 .645 2.613c.04.317.06.637.056.957 0 .314-.014.614-.043.914-.082.838-.37 1.786-.542 2.373l.472.27 1.045-.602V8.986l-1.303-.742v-.002l1.303.744V6c-3.56-2.057-7.212-4.154-10.402-6Zm8.08 14.826c-.02.052.003.002.004.002zM12.035 1.213l1.56.9v1.801l-1.56.885-1.545-.885h-.002v-.328a8.458 8.458 0 0 0-1.744.516 8.178 8.178 0 0 0-1.889 1.07l-.001.002a6.77 6.77 0 0 0-.9.783 9.171 9.171 0 0 0-.616.672 8.84 8.84 0 0 0-1.3 2.228l.228.127 1.287-.742 1.203.686c1.929-1.112 3.397-1.961 5.252-3.014l.027.014c1.926 1.114 3.398 1.955 5.238 3.029.028 1.997.014 4.064.014 6.086-1.874 1.084-3.753 2.16-5.28 3.043a859.719 859.719 0 0 1-5.294-3.043V8.957l.043-.027-1.203-.688-1.287.744-.229-.129h-.002a8.376 8.376 0 0 0-.53 2.057c-.044.36-.068.723-.07 1.086.002.344.026.687.07 1.027v.002c.015.215.06.429.102.643l-.83.484a7.017 7.017 0 0 1-.2-1.199A7.065 7.065 0 0 1 2.52 12c0-.329.028-.672.056-1a9.77 9.77 0 0 1 .658-2.6 9.438 9.438 0 0 1 1.303-2.244c.243-.3.5-.57.758-.842.37-.372.773-.71 1.203-1.013-1.215-.084-1.215-.084 0-.002a9.394 9.394 0 0 1 1.645-.942 9.866 9.866 0 0 1 2.347-.7l-.002-.542-1.043-.601 1.045.6zm0 .773-.887.514v1.027l.887.516.887-.516V2.5Zm-.03 6.928c-.935.532-1.888 1.084-2.689 1.543v3.086c.933.535 1.892 1.095 2.692 1.557.926-.565 1.865-1.093 2.676-1.557v-3.086c-.945-.542-1.857-1.074-2.678-1.543Zm-7.74 5.758 1.546.885v1.8l-.329.186c.146.177.303.344.471.5.277.288.58.55.902.785a8.07 8.07 0 0 0 1.83 1.059h.002a8.14 8.14 0 0 0 2.061.57c.417.058.837.087 1.258.086a8.37 8.37 0 0 0 1.332-.1 8.64 8.64 0 0 0 2.017-.572 8.076 8.076 0 0 0 1.86-1.1c.172-.114.315-.242.472-.37l.83.47a9.79 9.79 0 0 1-.945.787l.946.541 1.302-.756-1.302.758-.946-.543c-.516.37-1.067.69-1.644.955l-.002.002a9.502 9.502 0 0 1-2.588.756c-.441.057-.885.086-1.33.086a12.048 12.048 0 0 1-1.26-.072v.002a9.38 9.38 0 0 1-2.605-.744 9.044 9.044 0 0 1-1.688-.971 9.625 9.625 0 0 1-1.775-1.658h-.002l-.412.244-1.56-.9v-1.801zm0 .756-.886.515v1.028l.887.515.886-.515v-1.028zm15.555 0-.902.515v1.028l.902.515.887-.515v-1.028z"/></svg>Nginx Proxy Manager</li>
+      <li><svg style="--a:ring 1.2s infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.344 0c.238 4.792 3.256 7.056 6.252 7.376.165-1.692-4.319-5.6-4.319-5.6-.008-.011.009-.025.019-.014 0 0 4.648 4.01 5.423 5.645 2.762-.15 5.196-1.947 5-4.912 0 0-4.12-.613-5 4.618C11.48 2.753 8.993 0 4.344 0zM12 7.682v.002a3.68 3.68 0 0 0-2.591 1.077L4.94 13.227a3.683 3.683 0 0 0-.86 1.356 3.31 3.31 0 0 0-.237 1.255A3.681 3.681 0 0 0 4.92 18.45l4.464 4.466a3.69 3.69 0 0 0 2.251 1.06l.002.001c.093.01.187.015.28.017l-.1-.008c.06.003.117.009.177.009l-.077-.001L12 24l-.004-.005a3.68 3.68 0 0 0 2.61-1.077l4.469-4.465a3.683 3.683 0 0 0 1.006-1.888l.012-.063a3.682 3.682 0 0 0 .057-.541l.003-.061c0-.017.003-.05.004-.06h-.002a3.683 3.683 0 0 0-1.077-2.607l-4.466-4.468a3.694 3.694 0 0 0-1.564-.927l-.07-.02a3.43 3.43 0 0 0-.946-.133L12 7.682zm3.165 3.357c.023 1.748-1.33 3.078-1.33 4.806.164 2.227 1.733 3.207 3.266 3.146-.035.003-.068.007-.104.009-1.847.135-3.209-1.326-5.002-1.326-2.23.164-3.21 1.736-3.147 3.27l-.008-.104c-.133-1.847 1.328-3.21 1.328-5.002-.173-2.32-1.867-3.284-3.46-3.132.1-.011.203-.021.31-.027 1.847-.133 3.209 1.328 5.002 1.328 2.082-.155 3.074-1.536 3.145-2.968zM4.344 0c.238 4.792 3.256 7.056 6.252 7.376.165-1.692-4.319-5.6-4.319-5.6-.008-.011.009-.025.019-.014 0 0 4.648 4.01 5.423 5.645 2.762-.15 5.196-1.947 5-4.912 0 0-4.12-.613-5 4.618C11.48 2.753 8.993 0 4.344 0zM12 7.682v.002a3.68 3.68 0 0 0-2.591 1.077L4.94 13.227a3.683 3.683 0 0 0-.86 1.356 3.31 3.31 0 0 0-.237 1.255A3.681 3.681 0 0 0 4.92 18.45l4.464 4.466a3.69 3.69 0 0 0 2.251 1.06l.002.001c.093.01.187.015.28.017l-.1-.008c.06.003.117.009.177.009l-.077-.001L12 24l-.004-.005a3.68 3.68 0 0 0 2.61-1.077l4.469-4.465a3.683 3.683 0 0 0 1.006-1.888l.012-.063a3.682 3.682 0 0 0 .057-.541l.003-.061c0-.017.003-.05.004-.06h-.002a3.683 3.683 0 0 0-1.077-2.607l-4.466-4.468a3.694 3.694 0 0 0-1.564-.927l-.07-.02a3.43 3.43 0 0 0-.946-.133L12 7.682zm3.165 3.357c.023 1.748-1.33 3.078-1.33 4.806.164 2.227 1.733 3.207 3.266 3.146-.035.003-.068.007-.104.009-1.847.135-3.209-1.326-5.002-1.326-2.23.164-3.21 1.736-3.147 3.27l-.008-.104c-.133-1.847 1.328-3.21 1.328-5.002-.173-2.32-1.867-3.284-3.46-3.132.1-.011.203-.021.31-.027 1.847-.133 3.209 1.328 5.002 1.328 2.082-.155 3.074-1.536 3.145-2.968z"/></svg>Pi-hole</li>
+      <li><svg style="--a:waddle .8s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2558 15.698a6.524 6.524 0 0 0 1.2498-3.8483c0-1.8533-.772-3.5259-2.011-4.7162a6.54 6.54 0 0 0-.8325-.6773c-.84-.5765-1.821-.9635-2.8813-1.0955 0 0-.002 0-.002.002L3.03 10.4628H0c.3086 2.3802 2.0065 4.3237 4.2532 4.9916l.4352 1.7718a6.56 6.56 0 0 0 1.5674-1.5277Zm14.714-5.2352 1.2514-5.1001-.002-.002c-1.0603.1315-2.0413.5185-2.8813 1.0955a6.6 6.6 0 0 0-.8326.6773c-1.239 1.1898-2.011 2.8625-2.011 4.7162a6.523 6.523 0 0 0 1.25 3.8483 6.56 6.56 0 0 0 1.5673 1.5277l.4352-1.7718c2.2467-.6684 3.944-2.6114 4.2532-4.9915h-3.0301zm-7.6152 3.5432a.8214.8214 0 0 0 .8216-.8216.8214.8214 0 0 0-.8216-.8217.8214.8214 0 0 0-.8217.8217c0 .454.3677.8216.8217.8216m-2.7087-1.6433a.8214.8214 0 0 0-.8216.8217c0 .454.3676.8216.8216.8216a.8214.8214 0 0 0 .8217-.8216.8214.8214 0 0 0-.8217-.8217m-.5378 2.8977c-1.6731.4019-3.0947 1.3153-4.1307 2.533a7.82 7.82 0 0 0-1.3416 2.252l2.1841.0125 12.4446.0556.002-.003c-1.369-3.6464-5.2739-5.784-9.158-4.8501Zm3.2465-4.9107c.0913 0 .178.0184.26.0462V7.263c0-1.35 1.0985-2.4486 2.4486-2.4486.8589 0 1.6145.4456 2.0517 1.1164.2376-.198.4872-.383.7487-.5518-.6068-.8995-1.6359-1.4925-2.8004-1.4925-1.8617 0-3.3765 1.5149-3.3765 3.3765v3.4326c.1489-.2084.3915-.3454.6674-.3454zM7.9368 4.8144c1.3501 0 2.4486 1.0985 2.4486 2.4486v3.1329c.0824-.0278.1687-.0462.26-.0462.276 0 .5185.137.6679.3459V7.263c0-1.8616-1.5143-3.3765-3.3765-3.3765-1.1645 0-2.193.593-2.8004 1.4925.2615.1687.511.3538.7487.5518.4372-.6708 1.1928-1.1164 2.0517-1.1164"/></svg>Homarr</li>
+      <li><svg style="--a:beat 1.1s infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.759.955c-4.071 0-7.93 2.265-10.06 5.774l-.16.263-.116.284c-1.81 4.44-2.188 9.118.621 12.459 2.67 3.174 6.221 3.328 9.477 3.308 3.256-.02 6.323-.482 8.995-2.032C22.75 19.714 24 16.917 24 14.53c0-2.388-.724-4.698-1.882-7.343l-.112-.257-.148-.238C19.683 3.2 15.83.955 11.758.955Zm0 3.868c2.919 0 5.19 1.305 6.816 3.914 2.076 4.747 2.076 7.724 0 8.929-3.116 1.808-11.234 2.359-13.57-.42-1.558-1.853-1.558-4.69 0-8.51 1.584-2.608 3.835-3.913 6.754-3.913z"/></svg>Uptime Kuma</li>
+      <li><svg style="--a:ring 1.1s infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.597 13.693v2.156h6.205v-2.156ZM5.183 6.549v2.363l3.591 1.901.023.01-.023.009-3.591 1.901v2.35l.386-.211 5.456-2.969V9.729ZM3.659 2.037C1.915 2.037.42 3.41.42 5.154v.002L.438 18.73 0 21.963l5.956-1.583h14.806c1.744 0 3.238-1.374 3.238-3.118V5.154c0-1.744-1.493-3.116-3.237-3.117h-.001zm0 2.2h17.104c.613.001 1.037.447 1.037.917v12.108c0 .47-.424.916-1.038.916H5.633l-3.026.915.031-.179-.017-13.76c0-.47.424-.917 1.038-.917z"/></svg>ntfy</li>
+    </ul></div>
+    <div><h4>Infrastructure</h4><ul class="logos">
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:third 1.3s ease-in-out infinite"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 12l8.500-4.700M12 12v9.500"/></g></svg>Virtualization</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="2.800"/><path d="M4 5v14c0 1.500 3.600 2.800 8 2.800s8-1.300 8-2.800V5"/><path style="--a:platter 1.3s ease-in-out infinite" d="M4 12c0 1.500 3.600 2.800 8 2.800s8-1.300 8-2.800"/></svg>RAID storage</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:turn 1.3s ease-in-out infinite;transform-origin:7.5px 16px"><circle cx="7.500" cy="16" r="5"/><path d="M11 12.500L21 2.500M16 7.500l3.500 3.500"/></g></svg>Disk encryption</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h7l2.500 3h9.500v12h-19z"/><path pathLength="1" style="--a:draw 1.2s infinite" d="M8 14h8"/></svg>File servers (SMB)</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM12 10v4"/><path style="--a:led 0.9s steps(1) infinite" d="M7 6.500h.1"/><path style="--a:led 0.9s 0.3s steps(1) infinite" d="M7 17.500h.1"/></svg>Web servers</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path style="--a:drift 2s ease-in-out infinite" d="M7 19a4.500 4.500 0 0 1-.5-9 6 6 0 0 1 11.500 1.500A3.800 3.800 0 0 1 17.500 19z"/></svg>VPS hosting</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path style="--a:left 1.2s ease-in-out infinite" d="M9 4H4v16h5"/><path style="--a:right 1.2s ease-in-out infinite" d="M15 4h5v16h-5"/><path style="--a:beat 1.2s infinite" d="M10.500 9l4.500 3-4.500 3z"/></svg>systemd services</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.500h6M10 2.500v7L4 20.500h16L14 9.500v-7"/><path style="--a:slosh 1s ease-in-out infinite;transform-origin:12px 15.5px" d="M7 15.500h10"/></svg>Staging environments</li>
+    </ul></div>
+    <div><h4>Cabling</h4><ul class="logos">
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:plug 1.3s infinite"><path d="M7 3h10v5h3v13H4V8h3zM8.500 21v-5M12 21v-5M15.500 21v-5"/></g></svg>Structured cabling</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:bounce 1.2s infinite"><path d="M12 21.500c4.500-5 7-8.500 7-12a7 7 0 0 0-14 0c0 3.500 2.500 7 7 12z"/><circle cx="12" cy="9.500" r="2.500"/></g></svg>Site surveys</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M3 15h18"/><path style="--a:led 0.72s steps(1) infinite" d="M7 6h.1"/><path style="--a:led 0.72s 0.12s steps(1) infinite" d="M11 12h.1"/><path style="--a:led 0.72s 0.24s steps(1) infinite" d="M7 18h.1"/><path style="--a:led 0.72s 0.36s steps(1) infinite" d="M11 6h.1"/><path style="--a:led 0.72s 0.48s steps(1) infinite" d="M7 12h.1"/><path style="--a:led 0.72s 0.6s steps(1) infinite" d="M11 18h.1"/></svg>MDF/IDF termination</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:pan 2s ease-in-out infinite;transform-origin:10px 12px"><path d="M3 6l14-3 2 7-14 3z"/><path d="M19 6.500l2.500-.5"/></g><path d="M10 12l1.500 5H4M4 14v7"/></svg>Camera and PA cabling</li>
+    </ul></div>
+    <div><h4>Identity</h4><ul class="logos">
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path style="--a:join 1.6s infinite" d="M16 4.300a4 4 0 0 1 0 7.400M18.500 14.500c2.200 1 3.500 3.500 3.500 6.500"/></svg>Active Directory</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19z"/><path style="--a:flap 1.6s ease-in-out infinite;transform-origin:12px 5px" d="M3 6.500l9 6.500 9-6.500"/></svg>Microsoft 365 admin</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.500h12v19H6zM11 18.500h2"/><path pathLength="1" style="--a:draw 1.2s infinite" d="M9.500 12l2 2 3.500-4"/></svg>MFA</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7 2 0 3.700.7 5 1.900"/><path style="--a:add 1.2s ease-in-out infinite;transform-origin:18.5px 18px" d="M18.500 14.500v7M15 18h7"/></svg>Access provisioning</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle style="--a:slide 1.6s ease-in-out infinite" cx="15.500" cy="6" r="2.200" fill="#000"/><circle style="--a:slide 1.6s ease-in-out infinite reverse" cx="8.500" cy="12" r="2.200" fill="#000"/><circle style="--a:slide 1.6s .2s ease-in-out infinite" cx="15.500" cy="18" r="2.200" fill="#000"/></svg>Group Policy</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:scribble 1s ease-in-out infinite"><path d="M3 21l1.500-6L16 3.500l4.500 4.500L9 19.500zM13 6.500l4.500 4.500"/></g></svg>Adobe admin</li>
+    </ul></div>
+    <div><h4>IT support</h4><ul class="logos">
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:ring 1.4s infinite"><path d="M2.500 6h19v4a2 2 0 0 0 0 4v4h-19v-4a2 2 0 0 0 0-4zM14.500 6v2.500M14.500 11v2M14.500 15.500V18"/></g></svg>ServiceNow</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/><path style="--a:led 0.68s steps(1) infinite" d="M10 3v4M14 3v4"/><path style="--a:led 0.68s 0.17s steps(1) infinite" d="M17 10h4M17 14h4"/><path style="--a:led 0.68s 0.34s steps(1) infinite" d="M10 17v4M14 17v4"/><path style="--a:led 0.68s 0.51s steps(1) infinite" d="M3 10h4M3 14h4"/></svg>Hardware support</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4h19v16h-19zM2.500 9h19M6 6.500h.1M9 6.500h.1"/><path style="--a:right .9s ease-in-out infinite" d="M9 13l2.500 1.500L9 16"/></svg>Software support</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8V3H3v13h5"/><g style="--a:copy 1.5s infinite"><path d="M8 8h13v13H8z"/><path d="M12 14.500h5M14.500 12v5"/></g></svg>Device imaging</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path style="--a:spin 1.4s ease-in-out infinite" d="M20 12a8 8 0 1 1-2.500-5.800M20 2.500V7h-4.500"/><path d="M12 10v2.500M12 15.500v.1"/></svg>Account recovery</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" style="--a:draw 1.6s infinite" d="M3 20h5v-5h5v-5h5V4"/><path style="--a:rise 1.6s infinite" d="M14.500 7L18 3.500 21.500 7"/></svg>Ticket escalation</li>
+    </ul></div>
+    <div><h4>Programming</h4><ul class="logos">
+      <li><svg style="--a:half 1.2s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>Python</li>
+      <li><svg style="--a:flip 1.4s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.038,4.9l-7.577-4.498C13.009,0.134,12.505,0,12,0c-0.505,0-1.009,0.134-1.462,0.403L2.961,4.9 C2.057,5.437,1.5,6.429,1.5,7.503v8.995c0,1.073,0.557,2.066,1.462,2.603l7.577,4.497C10.991,23.866,11.495,24,12,24 c0.505,0,1.009-0.134,1.461-0.402l7.577-4.497c0.904-0.537,1.462-1.529,1.462-2.603V7.503C22.5,6.429,21.943,5.437,21.038,4.9z M15.17,18.946l0.013,0.646c0.001,0.078-0.05,0.167-0.111,0.198l-0.383,0.22c-0.061,0.031-0.111-0.007-0.112-0.085L14.57,19.29 c-0.328,0.136-0.66,0.169-0.872,0.084c-0.04-0.016-0.057-0.075-0.041-0.142l0.139-0.584c0.011-0.046,0.036-0.092,0.069-0.121 c0.012-0.011,0.024-0.02,0.036-0.026c0.022-0.011,0.043-0.014,0.062-0.006c0.229,0.077,0.521,0.041,0.802-0.101 c0.357-0.181,0.596-0.545,0.592-0.907c-0.003-0.328-0.181-0.465-0.613-0.468c-0.55,0.001-1.064-0.107-1.072-0.917 c-0.007-0.667,0.34-1.361,0.889-1.8l-0.007-0.652c-0.001-0.08,0.048-0.168,0.111-0.2l0.37-0.236 c0.061-0.031,0.111,0.007,0.112,0.087l0.006,0.653c0.273-0.109,0.511-0.138,0.726-0.088c0.047,0.012,0.067,0.076,0.048,0.151 l-0.144,0.578c-0.011,0.044-0.036,0.088-0.065,0.116c-0.012,0.012-0.025,0.021-0.038,0.028c-0.019,0.01-0.038,0.013-0.057,0.009 c-0.098-0.022-0.332-0.073-0.699,0.113c-0.385,0.195-0.52,0.53-0.517,0.778c0.003,0.297,0.155,0.387,0.681,0.396 c0.7,0.012,1.003,0.318,1.01,1.023C16.105,17.747,15.736,18.491,15.17,18.946z M19.143,17.859c0,0.06-0.008,0.116-0.058,0.145 l-1.916,1.164c-0.05,0.029-0.09,0.004-0.09-0.056v-0.494c0-0.06,0.037-0.093,0.087-0.122l1.887-1.129 c0.05-0.029,0.09-0.004,0.09,0.056V17.859z M20.459,6.797l-7.168,4.427c-0.894,0.523-1.553,1.109-1.553,2.187v8.833 c0,0.645,0.26,1.063,0.66,1.184c-0.131,0.023-0.264,0.039-0.398,0.039c-0.42,0-0.833-0.114-1.197-0.33L3.226,18.64 c-0.741-0.44-1.201-1.261-1.201-2.142V7.503c0-0.881,0.46-1.702,1.201-2.142l7.577-4.498c0.363-0.216,0.777-0.33,1.197-0.33 c0.419,0,0.833,0.114,1.197,0.33l7.577,4.498c0.624,0.371,1.046,1.013,1.164,1.732C21.686,6.557,21.12,6.411,20.459,6.797z"/></svg>Bash</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2z"/><path d="M6 8.500l3.500 3.500L6 15.500"/><path style="--a:led .9s steps(1) infinite" d="M12 15.500h5.500"/></svg>PowerShell</li>
+      <li><svg style="--a:float 1.6s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/></svg>Java</li>
+      <li><svg style="--a:spin 1.4s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path d="m23.693 10.7058-4.73-8.1844c-.4094-.7106-1.4166-1.2942-2.2402-1.2942H7.2725c-.819 0-1.8308.5836-2.2402 1.2942L.307 10.7058c-.4095.7106-.4095 1.873 0 2.5837l4.7252 8.189c.4094.7107 1.4166 1.2943 2.2402 1.2943h9.455c.819 0 1.826-.5836 2.2402-1.2942l4.7252-8.189c.4095-.7107.4095-1.8732 0-2.5838zM10.9763 5.7547c0-.5365.4377-.9742.9742-.9742s.9742.4377.9742.9742v5.8217c0 .5366-.4377.9742-.9742.9742s-.9742-.4376-.9742-.9742zm.9742 12.4294c-3.6427 0-6.6077-2.965-6.6077-6.6077.0047-2.0896.993-4.0521 2.6685-5.304a.8657.8657 0 0 1 1.2142.1788.8657.8657 0 0 1-.1788 1.2143c-2.1602 1.6048-2.612 4.6592-1.0072 6.8194 1.6049 2.1603 4.6593 2.612 6.8195 1.0072 1.2378-.9177 1.9673-2.372 1.9673-3.9157a4.8972 4.8972 0 0 0-1.9861-3.925c-.386-.2824-.466-.8284-.1836-1.2143.2824-.386.8283-.466 1.2143-.1835 1.6895 1.2471 2.6826 3.2238 2.6873 5.3228 0 3.6474-2.965 6.6077-6.6077 6.6077z"/></svg>Spring Boot</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path style="--a:left 1.1s ease-in-out infinite" d="M8 4c-3 0-3 2-3 4s0 4-3 4c3 0 3 2 3 4s0 4 3 4"/><path style="--a:right 1.1s ease-in-out infinite" d="M16 4c3 0 3 2 3 4s0 4 3 4c-3 0-3 2-3 4s0 4-3 4"/></svg>REST APIs</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:turn 1.3s ease-in-out infinite;transform-origin:8px 12px"><circle cx="8" cy="12" r="5"/><path d="M13 12h9M18 12v4M22 12v3"/></g></svg>JWT authentication</li>
+    </ul></div>
+    <div><h4>Compliance</h4><ul class="logos">
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" style="--a:draw 1.3s linear infinite" d="M2 12h5l2.500-7 5 14 2.500-7h5"/></svg>HIPAA</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM5 16c.5-2.500 5.500-2.500 6 0"/><circle cx="8" cy="10.500" r="1.800"/><path pathLength="1" style="--a:draw 1.5s infinite backwards" d="M14 10h5"/><path pathLength="1" style="--a:draw 1.5s 0.3s infinite backwards" d="M14 14h5"/></svg>PII/PHI handling</li>
+      <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h14v17H5zM9 2.500h6v4H9z"/><path pathLength="1" style="--a:draw 1.5s infinite backwards" d="M9 11.500h6"/><path pathLength="1" style="--a:draw 1.5s 0.3s infinite backwards" d="M9 15.500h6"/></svg>SOPs and audit records</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="certifications">
+  <h2>Certifications</h2>
+  <ul class="logos">
+    <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:ring 1.4s infinite;transform-origin:12px 3px"><circle cx="12" cy="9" r="6.500"/><path d="M8 14.500L6.500 22l5.500-3 5.500 3L16 14.500"/></g></svg>CompTIA Security+</li>
+    <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:ring 1.4s infinite;transform-origin:12px 3px"><circle cx="12" cy="9" r="6.500"/><path d="M8 14.500L6.500 22l5.500-3 5.500 3L16 14.500"/></g></svg>CompTIA Network+</li>
+    <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:ring 1.4s infinite;transform-origin:12px 3px"><circle cx="12" cy="9" r="6.500"/><path d="M8 14.500L6.500 22l5.500-3 5.500 3L16 14.500"/></g></svg>Google Cybersecurity</li>
+    <li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g style="--a:ring 1.4s infinite;transform-origin:12px 3px"><circle cx="12" cy="9" r="6.500"/><path d="M8 14.500L6.500 22l5.500-3 5.500 3L16 14.500"/></g></svg>Google IT Support</li>
+    <li><a href="https://www.credly.com/users/samuel-q">Verify on Credly</a></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <ul class="logos reach">
+    <li><a href="mailto:00sko@proton.me"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.500h20v15H2zM2.500 6l9.500 7 9.500-7"/></svg><span>Email<small>00sko@proton.me</small></span></a></li>
+    <li><a href="https://github.com/DoNotSko"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub<small>DoNotSko</small></span></a></li>
+    <li><a href="https://www.linkedin.com/in/samqu29"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn<small>samqu29</small></span></a></li>
+    <li><a href="https://www.instagram.com/donotsko"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg><span>Instagram<small>@donotsko</small></span></a></li>
+  </ul>
+</section>
+</main>
+
+<dialog class="hack" aria-label="Permission denied">
+  <canvas aria-hidden="true"></canvas>
+  <p data-text="permission denied: 'are you root? ;)'">permission denied: 'are you root? ;)'</p>
+  <small>esc or click to exit</small>
+</dialog>
+
+<script>
+const ACCENT = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+{
+// ASCII globe. Land outline on a 2 degree grid, one bit per cell (Natural Earth, public domain).
+const mask = Uint8Array.from(atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AP/AAAAAAAAAAAAAAAAAAAAAAAAX/z///+AAAAAAAABAAAAAAAAAAAAAYd8P///wAA+AAAAAA8AAAAAAAAAAAwAnw////4AAIAAAAAAGAAAAAAAAAAADivwAf//wAAAAADAAf/wAHYAAAAAADoi3sAP//gAAAAAMAD///sAAAAgBgACfwz/AD/+gAAAwAEHf8AABADf+AP4EAY2icP8AB///4A//EgAAAAAAAgHwAAAAAAeD4Af///gAFAAgAAAAAAAAzgAAAAAC4H8D/h//BhQAAAAAAAAAAAAP/////4A0B4AAAD5/////////////Af3////gHgA4AAAH5///////////LwAHgH///gHkAAAAAH4/////////+CIAABAB///4D+AAAAGCx/////////4A8AAIAAf///n/gAAAOCD/////////wA4AAAAAf///n/wAAAbP///////////AgAAAAAP/////wAAADf//////////9AAAAAAAF////0YAAAB///////////9AAAAAAAD////8EAAAB///////////5AAAAAAAD////2AAAAB/f5fP//////wAAAAAAAD////gAAAAfxnwPP//////jAAAAAAAD////AAAAAPCb3/n/////+CAAAAAAAD///8AAAAAfALf/n////+ECAAAAAAAB///8AAAAAGHQP/n/////mMAAAAAAAA///8AAAAAH+Ai///////E8AAAAAAAAf//wAAAAAP/AA///////BgAAAAAAAAP//gAAAAAf/73///////gAAAAAAAAAD/AQAAAAAf////f/////gAAAAAAAAAF+AQAAAAB///+/n/////AAAAAAAAAAC+AAAAAAB///+f0H////AAAAAAAAAAAeAwAAAAD////f/B///8gAAAAAAAAAAeGEAAAAH////v+B/z/AAAAAAAAAAAAPMAgAAAD////n+A/B+gAAAAAAAAAAAD8AAAAAD////n4AeB/AgAAAAAAAAAAAPAAAAAH////3gAcAfAgAAAAAAAAAAADAAAAAD////6AAcAfggAAAAAAAAAAABDwAAAD////8wAMATAIAAAAAAAAAAAAr/AAAB/////gAKASAAAAAAAAAAAAAAH/gAAA/////gACAAAIAAAAAAAAAAAAH/8AAAaH///AAAAsGAAAAAAAAAAAAAH/+AAAAB//+AAAAUOAAAAAAAAAAAAAP/+AAAAB//8AAAAYegAAAAAAAAAAAAP//gAAAD//4AAAAMeBgAAAAAAAAAAAP//8AAAB//wAAAAGdiuAAAAAAAAAAAf///AAAA//wAAAACAQHgAAAAAAAAAAP///gAAA//wAAAABwAHwgAAAAAAAAAH///AAAA//wAAAAACIDQIAAAAAAAAAH//+AAAAf/wAAAAAAAAAAAAAAAAAAAD//+AAAA//wgAAAAABxAAAAAAAAAAAD//+AAAA//wgAAAAAPxgBAAAAAAAAAA//8AAAA//jgAAAAAf5gAAAAAAAAAAAf/8AAAA//DgAAAAAf/gAAAAAAAAAAAf/8AAAAf/DAAAAAD//4CAAAAAAAAAAf/wAAAAf/DAAAAAH//4AAAAAAAAAAAf/AAAAAf+CAAAAAH//8AAAAAAAAAAAf/AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAH4AAAAAAD//+AAAAAAAAAAA/8AAAAAHwAAAAAADwf8AAAAAAAAAAA/gAAAAAAAAAAAAACAH4AIAAAAAAAAB/wAAAAAAAAAAAAAAAD4AEAAAAAAAAB+AAAAAAAAAAAAAAAAAAAGAAAAAAAAB6AAAAAAAAAAAAAAAAAwAMAAAAAAAAA8AAAAAAAAAAAAAAAAAQAYAAAAAAAAB4AAAAAAAAAAAAAAAAAAAwAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAACAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAeAAIP+f/gAAAAAAAAAAAMAAAAAAABP/+H//////AAAAAAAAAAA+AAAAAf////8////////AAAAAAAOEAPAAAB///////////////gAAAP//T//8AAAH//////////////+AAAH/////4AAAH///////////////8AAE//////4ABw////////////////8AAAD//////gCA////////////////wAAAf/////////////////////////+AAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'), c => c.charCodeAt(0));
+const isLand = (lon, lat) => {
+  const n = Math.min(89, Math.floor((90 - lat) / 2)) * 180 + Math.floor((lon + 180) / 2) % 180;
+  return mask[n >> 3] >> (7 - n % 8) & 1;
+};
+// Light to dense, picked by how directly each spot faces the light.
+const ramp = '.:-=+*o%#@', rad = Math.PI / 180, tilt = .34, spin = .0032;
+const globe = document.getElementById('globe'), canvas = globe.firstElementChild, ctx = canvas.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const loose = 'abcdefghijklmnopqrstuvwxyz0123456789<>/_-', clamp = v => Math.max(0, Math.min(1, v));
+let size = 0, R = 0, cw = 0, ch = 0, cells = [], rot = 74 * rad, speed = spin, dragX = null, visible = true, last = 0;
+// age: ms since the globe first appeared. far: how much of the opening scatter is left. gone: how far scrolling has broken it up.
+let age = 0, far = 1, gone = 0;
+
+// The screen grid stays fixed, like a terminal; the planet turns underneath it.
+function build() {
+  size = globe.clientWidth; R = size / 2 - 6;
+  const dpr = Math.min(devicePixelRatio || 1, 2), full = size * 1.5;
+  canvas.width = canvas.height = Math.round(full * dpr); ctx.setTransform(dpr, 0, 0, dpr, size / 4 * dpr, size / 4 * dpr);
+  ch = Math.max(8, size / 56); cw = ch * .62; cells = [];
+  for (let y = ch / 2; y < size; y += ch) for (let x = cw / 2; x < size; x += cw) {
+    const u = (x - size / 2) / R, v = -(y - size / 2) / R, d = u * u + v * v;
+    if (d > 1) continue;
+    const w = Math.sqrt(1 - d), s = v * Math.cos(tilt) + w * Math.sin(tilt), z = w * Math.cos(tilt) - v * Math.sin(tilt);
+    const luck = Math.random(), push = R * (.25 + Math.random() * .6), turn = Math.random() * 6.283;
+    cells.push({
+      x, y, u, v, r: Math.sqrt(d), luck, seed: Math.random() * loose.length | 0,
+      lat: Math.asin(Math.max(-1, Math.min(1, s))) / rad, lon: Math.atan2(u, z), light: Math.max(0, -.42 * u + .42 * v + .8 * w), edge: d > .965,
+      fromX: Math.random() * full - size / 4 - x, fromY: Math.random() * full - size / 4 - y,
+      // Scrolling frees the lit side first; pieces drift outward, up and to the right.
+      frees: .55 * (.65 * (u - v * .4 + 1.1) / 2.2 + .35 * luck),
+      toX: u * push + Math.cos(turn) * R * .18 + R * .2, toY: -v * push + Math.sin(turn) * R * .18 - R * .12
+    });
+  }
+}
+// 0 to 1 while a ripple is crossing the globe: the first at 1.5s, then one every 6s.
+const pulse = () => (age - 1500) % 6000 / 1300;
+function draw() {
+  ctx.clearRect(-size / 4, -size / 4, size * 1.5, size * 1.5);
+  ctx.font = `700 ${ch * .98}px SiteMono, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const calm = still.matches, settled = calm ? 1 : 1 - (1 - clamp(age / 1400)) ** 3;
+  const wave = calm ? 0 : pulse(), tick = age / 90 | 0;
+  for (const c of cells) {
+    let x = c.x, y = c.y, fade = 1, free = c.luck > settled;
+    if (!calm) {
+      x += c.fromX * far; y += c.fromY * far;
+      const q = clamp((gone - c.frees) / .45), drift = q * q * (3 - 2 * q);
+      if (drift >= 1) continue;
+      if (drift > 0) { x += c.toX * drift; y += c.toY * drift; fade = 1 - drift; free ||= drift > .04; }
+      // A ripple runs out from the center, first when everything has landed and then at intervals.
+      if (wave > 0 && wave < 1) {
+        const hit = (1 - Math.abs(c.r - wave * 1.3) / .16) * (1 - wave);
+        if (hit > 0) { x += c.u * hit * ch * 2; y -= c.v * hit * ch * 2; free ||= c.luck < hit * .5; }
+      }
+    }
+    let lon = (c.lon - rot) / rad; lon = ((lon + 180) % 360 + 360) % 360 - 180;
+    const land = isLand(lon, c.lat);
+    ctx.fillStyle = land ? '#eceeef' : ACCENT;
+    ctx.globalAlpha = fade * (land ? .3 + c.light * .7 : free ? .4 : c.edge ? .55 : .1 + c.light * .2);
+    ctx.fillText(free ? loose[(c.seed + tick * 7) % loose.length] : land ? ramp[Math.min(9, 2 + Math.floor(c.light * 8))] : '.', x, y);
+  }
+  // Home: a gold dot over Philadelphia, with a ring that keeps spreading from it. Hidden while it is on the far side.
+  const lat = 39.95 * rad, lon = -75.17 * rad + rot, depth = Math.cos(lat) * Math.cos(lon), up = Math.sin(lat);
+  const facing = up * Math.sin(tilt) + depth * Math.cos(tilt), shown = clamp(facing * 5) * clamp((settled - .7) / .3) * (calm ? 1 : clamp(1 - gone * 2.5));
+  if (shown > 0) {
+    const x = size / 2 + Math.cos(lat) * Math.sin(lon) * R, y = size / 2 - (up * Math.cos(tilt) - depth * Math.sin(tilt)) * R, dot = Math.max(3.2, ch * .42), beat = calm ? .35 : age % 2200 / 2200;
+    ctx.globalAlpha = shown; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(x, y, dot * 1.9, 0, 7); ctx.fill();
+    ctx.fillStyle = ctx.strokeStyle = '#ffc42e'; ctx.beginPath(); ctx.arc(x, y, dot, 0, 7); ctx.fill();
+    ctx.globalAlpha = shown * (1 - beat); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, dot * (1.4 + beat * 3.6), 0, 7); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+function frame(t) {
+  if (!visible || still.matches) return;
+  requestAnimationFrame(frame);
+  // Broken up over the first stretch of scrolling after the globe has been centered on screen.
+  const top = globe.getBoundingClientRect().top + scrollY, from = Math.max(0, top + size / 2 - innerHeight / 2);
+  const goal = clamp((scrollY - from) / (innerHeight * .5));
+  const moving = age < 1500 || pulse() < 1 || Math.abs(goal - gone) > .001;
+  if (!moving && t - last < 40) return;
+  const dt = Math.min(50, t - last), steps = dt / 16.7;
+  last = t; age += dt;
+  far = far < .001 ? 0 : far * (1 - .04 - .22 * (1 - (1 - clamp(age / 1400)) ** 3)) ** steps;
+  gone += (goal - gone) * (1 - .84 ** steps);
+  if (dragX === null) { speed += (spin - speed) * .02 * steps; rot += speed * dt / 40; }
+  draw();
+}
+globe.onpointerdown = e => { dragX = e.clientX; globe.setPointerCapture(e.pointerId); };
+globe.onpointermove = e => {
+  if (dragX === null) return;
+  speed = (e.clientX - dragX) / R; rot += speed; dragX = e.clientX;
+  if (still.matches) draw();
+};
+globe.onpointerup = globe.onpointercancel = () => { dragX = null; };
+
+const resize = new ResizeObserver(() => { if (globe.clientWidth !== size) { build(); draw(); } });
+resize.observe(globe);
+const seen = new IntersectionObserver(([e]) => {
+  const was = visible; visible = e.isIntersecting;
+  if (visible && !was) requestAnimationFrame(frame);
+});
+seen.observe(globe);
+still.addEventListener('change', () => { draw(); requestAnimationFrame(frame); });
+document.fonts.load('700 10px SiteMono').then(() => { if (size) draw(); });
+requestAnimationFrame(frame);
+}
+
+{
+// Project figures: small drawings on a 100 x 100 board, shown as text characters.
+// White paint becomes light characters, blue paint becomes accent characters.
+const white = a => `rgba(255,255,255,${a})`, blue = '#00f', ramp = ' .:-=+*o%#@';
+const disc = (g, x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const ring = (g, x, y, r, w, stroke) => { g.strokeStyle = stroke; g.lineWidth = w; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); };
+const line = (g, x1, y1, x2, y2, w, stroke) => { g.strokeStyle = stroke; g.lineWidth = w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+
+const clamp = v => Math.max(0, Math.min(1, v)), smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const noise = '01<>/|#$%&*+=?@[]{}abcdefxyz', pick = list => list[Math.random() * list.length | 0];
+
+// Every figure gets the time and its view v. For the hover animation, v.k fades from 0 to 1,
+// v.p counts seconds up while hovered and back down after, and v.s is seconds since the hover began.
+const figures = {
+  // Safe dial: turns to each stop, pauses, then turns the other way.
+  // Hover: runs its combination, then the door swings open on a padlock.
+  dial(g, t, { p }) {
+    const stops = [0, 2.7, -1.5, 1.1, 0], leg = t / 1.9 % (stops.length - 1), i = Math.floor(leg);
+    const idle = stops[i] + (stops[i + 1] - stops[i]) * smooth((leg - i) / .72), part = (a, b) => smooth((p - a) / (b - a));
+    const turn = idle * (1 - part(0, .15)) + 5 * part(.05, .4) - 7.5 * part(.42, .72) + 2.5 * part(.74, .95), open = part(1, 1.4);
+    ring(g, 50, 50, 46, 4.5, white(.95));
+    if (open) {
+      g.save(); g.translate(57, 52); g.scale(open, open);
+      ring(g, 0, -9, 9, 5, blue); g.fillStyle = blue; g.fillRect(-16, -7, 32, 25);
+      g.fillStyle = '#000'; g.fillRect(-2.5, 1, 5, 9);
+      g.restore();
+    }
+    // The door is hinged on the left.
+    g.save(); g.translate(8, 50); g.scale(1 - open * .84, 1); g.translate(42, 0);
+    if (open) { disc(g, 0, 0, 42, '#000'); ring(g, 0, 0, 40, 4, white(.7 * open)); }
+    g.rotate(turn);
+    for (let n = 0; n < 12; n++) { g.rotate(Math.PI / 6); line(g, 0, -41, 0, n % 3 ? -34 : -29, 3.4, white(.95)); }
+    disc(g, 0, 0, 23, white(.38));
+    for (let n = 0; n < 3; n++) { g.rotate(Math.PI * 2 / 3); line(g, 0, 0, 0, -22, 8, '#fff'); }
+    disc(g, 0, 0, 7, '#000'); disc(g, 0, 0, 5, blue);
+    g.restore();
+    g.fillStyle = '#000'; g.fillRect(44, 0, 12, 13); g.fillStyle = blue; g.beginPath(); g.moveTo(45, 1); g.lineTo(55, 1); g.lineTo(50, 13); g.fill();
+  },
+  // Eye: the iris looks at the cursor.
+  // Hover: it burns and sends out scans that light up the devices around it.
+  eye(g, t, { look, k, s }) {
+    const lid = m => { g.beginPath(); g.moveTo(50 - 47 * m, 50); g.quadraticCurveTo(50, 50 - 64 * m, 50 + 47 * m, 50); g.quadraticCurveTo(50, 50 + 64 * m, 50 - 47 * m, 50); g.closePath(); };
+    const x = 50 + look[0] * 15, y = 50 + look[1] * 7;
+    if (k) {
+      const wave = s / 1.1 % 1;
+      ring(g, 50, 50, 16 + wave * 58, 5, `rgba(0,0,255,${k * (1 - wave) * .9})`);
+      for (const [dx, dy] of [[11, 17], [87, 13], [91, 81], [17, 87]]) {
+        const hit = (Math.hypot(dx - 50, dy - 50) - 16) / 58, ago = s / 1.1 - hit;
+        if (ago > 0) disc(g, dx, dy, 6.5, white(k * (.45 + .55 * (1 - ago % 1))));
+      }
+      lid(1); g.strokeStyle = '#000'; g.lineWidth = 13; g.stroke(); g.fillStyle = '#000'; g.fill();
+    }
+    lid(1); g.fillStyle = white(.26); g.fill();
+    g.save(); lid(1); g.clip();
+    disc(g, x, y, 21 + k * 5, '#000');
+    if (k) for (let n = 0; n < 16; n++) {
+      const a = n * Math.PI / 8, len = 17 + k * (4 + 4 * Math.sin(t * 11 + n * 2.4));
+      line(g, x, y, x + Math.cos(a) * len, y + Math.sin(a) * len, 5, blue);
+    }
+    disc(g, x, y, 18, blue);
+    g.fillStyle = '#000'; g.beginPath(); g.ellipse(x, y, 3.6 - k * 1.2, 14 + k * 3, 0, 0, 7); g.fill();
+    g.restore();
+    lid(.97); g.strokeStyle = '#fff'; g.lineWidth = 5; g.stroke();
+  },
+  // Helmet: a Spartan helmet whose crest ripples from side to side.
+  // Hover: the crest becomes a wireless signal and the eyes light up.
+  helmet(g, t, { k, s }) {
+    for (let n = 0; n <= 12; n++) {
+      const a = Math.PI * (1.22 + n * .56 / 12), len = 57 + Math.sin(t * 3 - n * .6) * 4 - smooth(k) * 34;
+      line(g, 50 + Math.cos(a) * 26, 62 + Math.sin(a) * 26, 50 + Math.cos(a) * len, 62 + Math.sin(a) * len, n % 2 ? 3 : 5.5, blue);
+    }
+    if (k) for (let n = 0; n < 3; n++) {
+      const ago = s / 1.2 - n * .16;
+      g.strokeStyle = `rgba(0,0,255,${ago < 0 ? 0 : k * (.28 + .72 * (1 - clamp(ago % 1 * 1.7)))})`; g.lineWidth = 5;
+      g.beginPath(); g.arc(50, 62, 39.5 + n * 10, Math.PI * 1.22, Math.PI * 1.78); g.stroke();
+    }
+    // Shell, with a dark gap between it and the crest.
+    g.beginPath(); g.moveTo(20, 60); g.bezierCurveTo(20, 21, 80, 21, 80, 60); g.lineTo(82, 84); g.lineTo(60, 99); g.lineTo(40, 99); g.lineTo(18, 84); g.closePath();
+    g.strokeStyle = '#000'; g.lineWidth = 8; g.stroke(); g.fillStyle = white(.85); g.fill();
+    // Slanted eye slots and the opening below, split by the nose guard.
+    g.fillStyle = '#000';
+    for (const side of [-1, 1]) {
+      g.beginPath(); g.moveTo(50 + side * 5, 62); g.lineTo(50 + side * 24, 54); g.lineTo(50 + side * 23, 66); g.lineTo(50 + side * 5, 71); g.closePath(); g.fill();
+      if (k) { g.fillStyle = `rgba(0,0,255,${k * (.75 + .25 * Math.sin(s * 10.5))})`; g.fill(); g.fillStyle = '#000'; }
+    }
+    g.beginPath(); g.moveTo(50, 78); g.lineTo(56, 74); g.lineTo(58, 100); g.lineTo(42, 100); g.lineTo(44, 74); g.closePath(); g.fill();
+  },
+  // Wings: feathers fan out from the shoulders and beat together, under a floating halo.
+  wings(g, t) {
+    const beat = Math.sin(t * 3.4), lift = beat * .42;
+    g.lineCap = 'round';
+    for (const side of [-1, 1]) {
+      g.save(); g.translate(50 + side * 7, 69); g.scale(side, 1);
+      for (let n = 5; n >= 0; n--) {
+        const a = -1.02 + n * .3 - lift * (1 - n * .1), len = 45 - n * 4.6, bow = a - .5;
+        g.strokeStyle = white(n % 2 ? .5 : 1); g.lineWidth = 7.4;
+        g.beginPath(); g.moveTo(0, 0);
+        g.quadraticCurveTo(Math.cos(bow) * len * .6, Math.sin(bow) * len * .6, Math.cos(a) * len, Math.sin(a) * len); g.stroke();
+      }
+      g.restore();
+    }
+    g.lineCap = 'butt';
+    disc(g, 50, 69 + beat * 2, 9, '#000'); disc(g, 50, 69 + beat * 2, 6.5, blue);
+    for (const [w, paint] of [[10, '#000'], [4, blue]]) { g.strokeStyle = paint; g.lineWidth = w; g.beginPath(); g.ellipse(50, 12 - beat * 1.5, 19, 7.5, 0, 0, 7); g.stroke(); }
+  },
+  // Cloud: data streams down from it.
+  // Hover: a storm of traffic, with lightning.
+  cloud(g, t, { k, s, flow }) {
+    const since = s > .5 ? (s - .5) % 1.6 : 9, lit = k > 0 && (since < .08 || (since > .14 && since < .32));
+    const puff = (k, fill) => { disc(g, 28, 43, 18 - k, fill); disc(g, 50, 32, 24 - k, fill); disc(g, 73, 44, 17 - k, fill); g.fillStyle = fill; g.fillRect(28, 40, 45, 21 - k); };
+    puff(0, '#fff'); puff(5, '#000'); puff(5, white(lit ? .85 : .3 - k * .12));
+    g.save(); g.beginPath(); g.rect(0, 66, 100, 33); g.clip();
+    for (let n = 0; n < (k ? 11 : 5); n++) {
+      const extra = n > 4, x = extra ? 20 + (n - 5) * 12 : 26 + n * 12, y = (flow + n * .37) % 1 * 48, long = 11 + k * 3;
+      const paint = extra ? `rgba(0,0,255,${k * .7})` : blue;
+      line(g, x, 58 + y, x, 58 + y + long, 4, paint); line(g, x, 34 + y, x, 34 + y + long, 4, paint);
+    }
+    g.restore();
+    if (lit) {
+      g.beginPath(); [[56, 58], [38, 80], [49, 80], [41, 100], [64, 74], [53, 74], [66, 58]].forEach(([x, y]) => g.lineTo(x, y)); g.closePath();
+      g.strokeStyle = '#000'; g.lineWidth = 7; g.stroke(); g.fillStyle = '#fff'; g.fill();
+    }
+  },
+};
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let mouse = null, running = false, last = 0;
+const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+
+const views = [...document.querySelectorAll('canvas[data-figure]')].map(canvas => ({
+  canvas, ctx: canvas.getContext('2d'), paint: figures[canvas.dataset.figure], look: [0, 0], size: 0, visible: false,
+  on: false, k: 0, p: 0, s: 0, flow: .55,
+}));
+
+function show(v, t) {
+  if (!v.size) return;
+  if (v.canvas.dataset.figure === 'eye') {
+    let gx = Math.sin(t * .8) * .7, gy = Math.sin(t * 1.3) * .35;
+    if (mouse) {
+      const r = v.canvas.getBoundingClientRect(), dx = mouse[0] - r.left - r.width / 2, dy = mouse[1] - r.top - r.height / 2;
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) / d; gx = dx * k; gy = dy * k;
+    }
+    v.look[0] += (gx - v.look[0]) * .22; v.look[1] += (gy - v.look[1]) * .22;
+  }
+  const rows = Math.max(19, Math.round(v.size / 4.8)), cols = Math.round(rows * 1.62);
+  pen.canvas.width = cols; pen.canvas.height = rows; pen.fillStyle = '#000'; pen.fillRect(0, 0, cols, rows);
+  pen.setTransform(cols / 100, 0, 0, rows / 100, 0, 0); v.paint(pen, t, v);
+  const px = pen.getImageData(0, 0, cols, rows).data, ch = v.size / rows, cw = v.size / cols, c = v.ctx;
+  c.clearRect(0, 0, v.size, v.size);
+  c.font = `700 ${ch * 1.05}px SiteMono, monospace`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  // While glitching, rows tear sideways and characters scramble.
+  const tear = v.glitch && Array.from({ length: rows }, () => Math.random() < .4 ? (Math.random() - .5) * v.size * .6 : 0);
+  for (let i = 0; i < cols * rows; i++) {
+    const r = px[i * 4], b = px[i * 4 + 2], accent = b - r > 70, light = b / 255;
+    if (light < .08) continue;
+    const row = Math.floor(i / cols), wild = !!tear && Math.random() < .3;
+    if (wild && Math.random() < .3) continue;
+    c.fillStyle = accent !== (wild && Math.random() < .5) ? ACCENT : '#eceeef'; c.globalAlpha = .3 + light * .7;
+    c.fillText(wild ? pick(noise) : ramp[Math.min(10, Math.ceil(light * 10))], (i % cols + .5) * cw + (tear ? tear[row] : 0), (row + .5) * ch);
+  }
+  c.globalAlpha = 1;
+}
+function tick(now) {
+  if (still.matches || !views.some(v => v.visible)) { running = false; return; }
+  requestAnimationFrame(tick);
+  if (now - last < 40) return;
+  const dt = Math.min(.1, (now - last) / 1000);
+  last = now;
+  for (const v of views) if (v.visible) {
+    v.k = clamp(v.k + (v.on ? dt / .25 : -dt / .35)); v.p = Math.max(0, Math.min(1.4, v.p + (v.on ? dt : -dt * 2.5)));
+    v.s += dt; v.flow += dt * (.55 + v.k * 1.5);
+    show(v, now / 1000);
+  }
+}
+const start = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+
+addEventListener('pointermove', e => { mouse = e.pointerType === 'touch' ? null : [e.clientX, e.clientY]; }, { passive: true });
+const sizes = new ResizeObserver(list => {
+  for (const { target } of list) {
+    const v = views.find(o => o.canvas === target), dpr = Math.min(devicePixelRatio || 1, 2);
+    v.size = target.clientWidth; target.width = target.height = Math.round(v.size * dpr);
+    v.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); show(v, 1);
+  }
+});
+const inView = new IntersectionObserver(list => {
+  for (const e of list) views.find(o => o.canvas === e.target).visible = e.isIntersecting;
+  start();
+});
+views.forEach(v => { sizes.observe(v.canvas); inView.observe(v.canvas); });
+still.addEventListener('change', start);
+document.fonts.load('700 10px SiteMono').then(() => views.forEach(v => show(v, 1)));
+
+// Hovering a project's name or figure plays both. Saint, a button instead of a link, has its own below.
+for (const v of views) {
+  const name = v.canvas.closest('li').querySelector('h3 a'), kind = v.canvas.dataset.figure;
+  if (!name) continue;
+  const text = name.textContent;
+  name.setAttribute('aria-label', text);
+  const play = on => {
+    on &&= !still.matches;
+    if (on === v.on) return;
+    v.on = on; name.classList.toggle('on', on); name.classList.toggle(kind, on);
+    if (!on) { name.textContent = text; return; }
+    v.s = 0;
+    let n = 0;
+    name.innerHTML = text.split(' ').map(word => `<span class="word">${[...word].map(c => {
+      const reel = Array.from({ length: 5 + n }, () => Math.random() * 10 | 0).join('\n') + '\n' + c;
+      return `<span class="char" style="--n:${n++}"${kind === 'dial' ? ` data-reel="${reel}"` : ''}>${c}</span>`;
+    }).join('')}</span>`).join(' ');
+  };
+  for (const el of [name, v.canvas]) {
+    el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') play(true); });
+    el.addEventListener('pointerleave', () => play(false));
+  }
+  name.addEventListener('focus', () => { if (name.matches(':focus-visible')) play(true); });
+  name.addEventListener('blur', () => play(false));
+}
+
+// Saint: the name and figure glitch on hover, and a click hands the screen over for a few seconds.
+const saint = document.querySelector('.saint'), wings = views.find(v => v.canvas.dataset.figure === 'wings');
+let scramble = 0;
+function glitch(on) {
+  if (still.matches) on = false;
+  clearInterval(scramble); wings.glitch = on; saint.classList.toggle('on', on);
+  const say = text => { saint.textContent = saint.dataset.text = text; };
+  say('Saint');
+  if (on) scramble = setInterval(() => say([...'Saint'].map(c => Math.random() < .35 ? pick(noise) : c).join('')), 70);
+}
+const hack = document.querySelector('.hack'), pad = hack.querySelector('canvas'), pc = pad.getContext('2d');
+const shells = [['$ whoami', 'guest'], ['$ sudo su', 'guest is not in the sudoers file.', 'This incident will be reported.'], ['$ cat /etc/shadow', 'Permission denied'], ['$ ./saint --stop', 'Operation not permitted'], ['$ id', 'uid=1000(guest) gid=1000(guest)'], ['$ rm -rf /', 'nice try'], ['$ exit', 'no.'], ['$ ssh root@saint', 'Connection closed by saint']];
+let born = 0, beat = 0, spot = [0, 0], popups = [], streams = [], timer = 0;
+function takeover(e) {
+  const box = e.currentTarget.getBoundingClientRect(); spot = [box.left + box.width / 2, box.top + box.height / 2];
+  glitch(false); hack.classList.remove('out'); hack.showModal(); born = performance.now(); beat = 0; popups = []; streams = [];
+  if (!still.matches) { document.documentElement.classList.add('owned'); requestAnimationFrame(infect); }
+  timer = setTimeout(leave, 10000);
+}
+function reset() { clearTimeout(timer); document.documentElement.classList.remove('owned'); glitch(false); }
+function leave() { clearTimeout(timer); hack.classList.add('out'); setTimeout(() => { hack.close(); reset(); }, 300); }
+function infect(now) {
+  if (!hack.open) return;
+  requestAnimationFrame(infect);
+  if (now - beat < 45) return;
+  beat = now;
+  const t = now - born, w = hack.clientWidth, h = hack.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1.5);
+  if (pad.width !== Math.round(w * dpr) || pad.height !== Math.round(h * dpr)) { pad.width = Math.round(w * dpr); pad.height = Math.round(h * dpr); }
+  pc.setTransform(dpr, 0, 0, dpr, 0, 0); pc.clearRect(0, 0, w, h);
+  // Characters spread out from the spot that was clicked until they cover the page.
+  const cw = 14, ch = 21, cols = Math.ceil(w / cw), rows = Math.ceil(h / ch), reach = (t / 850) ** 1.7 * Math.hypot(w, h), full = t > 1200;
+  while (streams.length < cols) streams.push([Math.random() * 90, .25 + Math.random() * .7]);
+  if (full) { pc.fillStyle = '#000'; pc.fillRect(0, 0, w, h); }
+  pc.font = '700 16px SiteMono, monospace'; pc.textAlign = 'left'; pc.textBaseline = 'top';
+  for (let x = 0; x < cols; x++) {
+    const head = (streams[x][0] + t / 45 * streams[x][1]) % (rows + 24);
+    for (let y = 0; y < rows; y++) {
+      const edge = full ? 999 : reach - Math.hypot(x * cw - spot[0], y * ch - spot[1]) - Math.random() * 130;
+      if (edge < 0) continue;
+      if (!full) { pc.fillStyle = '#000'; pc.fillRect(x * cw, y * ch, cw + 1, ch + 1); }
+      const tail = head - y, glow = edge < 70 ? 1 : tail >= 0 && tail < 18 ? 1 - tail / 18 : .13;
+      pc.fillStyle = edge < 70 || (tail >= 0 && tail < 1) ? '#eceeef' : ACCENT; pc.globalAlpha = glow;
+      pc.fillText(pick(noise), x * cw, y * ch);
+    }
+  }
+  pc.globalAlpha = 1;
+  // Terminal windows keep opening on top of each other.
+  if (t > 650 && t - (popups.at(-1)?.at || 0) > 260) {
+    const text = pick(shells), pw = Math.min(w - 20, Math.max(...text.map(s => s.length)) * 9 + 34);
+    popups.push({ at: t, text, w: pw, h: text.length * 22 + 44, x: Math.random() * (w - pw), y: Math.random() * (h - 110) });
+    if (popups.length > 14) popups.shift();
+  }
+  pc.font = '400 15px SiteMono, monospace';
+  for (const p of popups) {
+    const x = p.x + (Math.random() < .12 ? (Math.random() - .5) * 26 : 0), typed = (t - p.at) / 14;
+    pc.fillStyle = '#000'; pc.fillRect(x, p.y, p.w, p.h); pc.strokeStyle = ACCENT; pc.strokeRect(x + .5, p.y + .5, p.w, p.h);
+    pc.fillStyle = ACCENT; pc.fillRect(x, p.y, p.w, 16);
+    let left = typed;
+    p.text.forEach((s, n) => { pc.fillStyle = n ? '#eceeef' : ACCENT; pc.fillText(s.slice(0, Math.max(0, left)), x + 14, p.y + 27 + n * 22); left -= s.length; });
+  }
+  // Bands of the picture slip sideways.
+  pc.setTransform(1, 0, 0, 1, 0, 0);
+  for (let n = 0; n < 6; n++) {
+    const y = Math.random() * pad.height | 0, band = 6 + Math.random() * 46 | 0, slip = (Math.random() - .5) * 160 * dpr | 0;
+    pc.drawImage(pad, 0, y, pad.width, band, slip, y, pad.width, band);
+  }
+}
+for (const el of [saint, wings.canvas]) {
+  el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') glitch(true); });
+  el.addEventListener('pointerleave', () => glitch(false));
+  el.addEventListener('click', takeover);
+}
+wings.canvas.style.cursor = 'pointer';
+saint.addEventListener('focus', () => { if (saint.matches(':focus-visible')) glitch(true); });
+saint.addEventListener('blur', () => glitch(false));
+hack.addEventListener('click', () => { if (performance.now() - born > 700) leave(); });
+hack.addEventListener('close', () => { if (!hack.open) reset(); });
+}
+
+// The scroll arrow rides up with the page and fades out as the first section arrives.
+const down = document.querySelector('.down'), first = document.getElementById('work'), bar = document.querySelector('header');
+const fade = () => {
+  const left = Math.max(0, Math.min(1, (.9 - scrollY / (first.offsetTop - bar.offsetHeight)) / .65));
+  down.style.opacity = left; down.style.visibility = left ? '' : 'hidden';
+};
+addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
+</script>
+</body>
+</html>
